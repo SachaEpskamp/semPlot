@@ -59,6 +59,10 @@ Changes in Version 1.3.0
     same place, only without arrowheads. Previously they were drawn from node
     center to node center, so that curves ran behind large nodes. The labels
     of straight network edges are now centered between the node borders.
+  o The importers for regsem and cv_regsem objects no longer read the internal
+    slots of the lavaan object (@ParTable and @Model@dimNames); they now use
+    the public interface of lavaan (parTable() and lavInspect()). The result
+    is unchanged.
 
 Changes in Version 1.2.0
   o NEW: standardized parameters for psychonetrics models, so that

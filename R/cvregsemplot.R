@@ -6,9 +6,9 @@ semPlotModel.cvregsem <- function(object,model,...){
   }
   ## Save parts of the output in objects 
   object1 <- object  # parameters
-  object2 <- model@ParTable  # lavaan parameters
+  object2 <- as.list(lavaan::parTable(model))  # lavaan parameters
   varnames <- unique(c(object2$lhs, object2$rhs))  # all names
-  mannames <- model@Model@dimNames[[1]][1]  # manifest variables
+  mannames <- dimnames(lavaan::lavInspect(model, "est", list.by.group = FALSE, drop.list.single.group = FALSE)[[1]])[1]  # manifest variables
   names(varnames) <- 'name'
   names(mannames) <- 'manifest'
   
