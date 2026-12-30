@@ -3,8 +3,8 @@
 semPlotModel.regsem <- semPlotModel.regsemplot <- function(object,...){
   
   ## Save parts of the output in objects 
-  object1 <- object$lav.model@ParTable  # parameters 
-  object2 <- object$lav.model@Model@dimNames  # variable names 
+  object1 <- as.list(lavaan::parTable(object$lav.model))  # parameters 
+  object2 <- unname(lapply(lavaan::lavInspect(object$lav.model, "est", list.by.group = FALSE, drop.list.single.group = FALSE), dimnames))  # variable names 
   varnames <- unique(c(object1$lhs, object1$rhs))  # all names
   mannames <- object2[[1]][1]  # manifest variables
   names(mannames) <- 'manifest'
